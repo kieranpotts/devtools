@@ -94,7 +94,7 @@
 
   /* Apply consistent zoom level to all windows. */
   "window.zoomPerWindow": false,
-  "window.zoomLevel": 0,
+  "window.zoomLevel": 0.25,
 
   /* Use VS Code's non-native dialog windows. */
   "window.dialogStyle": "custom",
@@ -504,6 +504,7 @@
   /* When previewing Asciidoc files, use VS Code's workbench color theme,
   rather than the default Asciidoc style. This ensures the colors of the
   preview are consistent with the enabled VS Code theme. */
-  "asciidoc.preview.useEditorStyle": true
+  "asciidoc.preview.useEditorStyle": true,
+  "redhat.telemetry.enabled": false
 
 }
