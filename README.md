@@ -1,5 +1,7 @@
 # Devtools
 
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
+
 **Configurations for some of my development tools.** Plus programming fonts for
 use in code editors, and Windows ports of useful Unix tools like `make` and `wget`
 for use in Linux emulators like [MySysGit / Git Bash](https://gitforwindows.org/).
