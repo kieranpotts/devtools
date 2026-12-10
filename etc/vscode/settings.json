@@ -490,6 +490,8 @@
   "claudeCode.preferredLocation": "panel",
   "claudeCode.archiveInactiveSessions": 7,
 
+  "claudeCode.newLook": true,
+
   /* ---------------------------------------------------------------------------
   Previews
   */
