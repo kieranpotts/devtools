@@ -45,11 +45,17 @@
   "agent_buffer_font_size": 17.0,
   "ui_font_family": "Maple Mono",
   "agent_servers": {
+    "codex-acp": {
+      "default_config_options": {
+        "reasoning_effort": "high"
+      },
+      "type": "registry"
+    },
     "claude-acp": {
       "type": "registry",
       "default_config_options": {
         "model": "sonnet",
-        "mode": "default",
+        "mode": "auto",
         "effort": "high",
       },
       "env": {
