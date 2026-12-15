@@ -56,6 +56,14 @@ cp --no-clobber --dereference ~/.claude/settings.json ~/.claude/settings.json.ba
 ln --symbolic --force "${DIR_PATH}/etc/claude/settings.json" ~/.claude/settings.json || errors=1
 
 #
+# Codex
+#
+
+mkdir -p ~/.codex
+cp --no-clobber --dereference ~/.codex/config.toml ~/.codex/config.toml.bak 2> /dev/null
+ln --symbolic --force "${DIR_PATH}/etc/codex/config.toml" ~/.codex/config.toml || errors=1
+
+#
 # Docker Desktop
 #
 

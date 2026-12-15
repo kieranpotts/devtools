@@ -16,6 +16,10 @@ Contents:
   Configuration for the [Claude Code](https://claude.com/product/claude-code)
   AI coding assistant. Symlinked to `~/.claude/settings.json`.
 
+- [`codex/config.toml`](./codex/config.toml) \
+  Configuration for the [OpenAI Codex](https://developers.openai.com/codex) CLI.
+  Symlinked to `~/.codex/config.toml`.
+
 - [`docker/desktop/settings-store.json`](./docker/desktop/settings-store.json) \
   Settings for [Docker Desktop](https://www.docker.com/products/docker-desktop/).
   _Moved_ (not symlinked) to `~/.docker/desktop/settings-store.json` on Linux,
