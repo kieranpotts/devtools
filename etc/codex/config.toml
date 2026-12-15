@@ -1,3 +1,5 @@
+[projects."/home/kieran/dev/github/personal"]
+trust_level = "trusted"
 # OpenAI Codex user configuration. Symlinked to ~/.codex/config.toml.
 #
 # Intentionally empty: Codex runs with its built-in defaults. Uncomment and
