@@ -106,7 +106,7 @@
   "window.newWindowProfile": "Default",
 
   /* Activity Bar position and size. */
-  "workbench.activityBar.location": "default",
+  "workbench.activityBar.location": "top",
   "workbench.activityBar.compact": true,
 
   /* Workbench guides. */
@@ -507,6 +507,7 @@
   rather than the default Asciidoc style. This ensures the colors of the
   preview are consistent with the enabled VS Code theme. */
   "asciidoc.preview.useEditorStyle": true,
-  "redhat.telemetry.enabled": false
+  "redhat.telemetry.enabled": false,
+  "window.density.layout": "compact"
 
 }
