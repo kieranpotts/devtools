@@ -8,6 +8,12 @@
 // command palette (cmd-shift-p / ctrl-shift-p)
 
 {
+  "completion_menu_scrollbar": "always",
+  "project_panel": {
+    "scrollbar": {
+      "show": "always"
+    }
+  },
   "git": {
     "inline_blame": {
       "location": "status_bar"
@@ -54,7 +60,7 @@
     "claude-acp": {
       "type": "registry",
       "default_config_options": {
-        "model": "sonnet",
+        "model": "opus",
         "mode": "auto",
         "effort": "high",
       },
@@ -67,12 +73,18 @@
   "buffer_line_height": "comfortable",
   "ui_font_weight": 400.0,
   "terminal": {
+    "scrollbar": {
+      "show": "always"
+    },
     "font_size": 15.0,
     "font_family": "Maple Mono NF",
     "cursor_shape": "bar",
   },
   "base_keymap": "VSCode",
   "git_panel": {
+    "scrollbar": {
+      "show": "always"
+    },
     "tree_view": true,
     "fallback_branch_name": "latest/dev",
   },
@@ -88,6 +100,7 @@
     "thumb": "always",
   },
   "scrollbar": {
+    "show": "always",
     "axes": {
       "vertical": true,
     },
