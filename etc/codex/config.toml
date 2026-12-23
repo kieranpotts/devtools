@@ -1,11 +1,14 @@
-[projects."/home/kieran/dev/github/personal"]
-trust_level = "trusted"
+#
 # OpenAI Codex user configuration. Symlinked to ~/.codex/config.toml.
 #
-# Intentionally empty: Codex runs with its built-in defaults. Uncomment and
-# adjust settings below as needed.
 # Reference: https://developers.openai.com/codex/config-reference
+#
 
-# model = "gpt-5-codex"
+model = "gpt-6.3-astra"
+model_reasoning_effort = "medium"
+
 # approval_policy = "on-request"    # untrusted | on-failure | on-request | never
 # sandbox_mode = "workspace-write"  # read-only | workspace-write | danger-full-access
+
+[projects."/home/kieran/dev/github/personal"]
+trust_level = "trusted"
