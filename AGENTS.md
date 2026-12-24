@@ -55,5 +55,5 @@ MSysGit/Git Bash).
 The following technical standards (TS) govern this project. Fetch and ingest
 the relevant standards as-and-when required for the task at hand.
 
-- [**TS-9: Version Control**](https://kieranpotts.com/standards/009)
-- [**TS-31: Unix Shells and POSIX Standards**](https://kieranpotts.com/standards/031)
+- [**TS-9: Version Control**](https://kieranpotts.com/standards/009/AGENTS.md)
+- [**TS-31: Unix Shells and POSIX Standards**](https://kieranpotts.com/standards/031/AGENTS.md)
