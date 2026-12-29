@@ -93,6 +93,11 @@
       "effortLevel": "high"
     }
   },
+  "attribution": {
+    "commit": "",
+    "pr": "",
+    "sessionUrl": false
+  },
   "tui": "fullscreen",
   "autoMemoryEnabled": false,
   "agentPushNotifEnabled": true
