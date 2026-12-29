@@ -41,6 +41,9 @@ MSysGit/Git Bash).
 - **`make install-zeta`** — Pull the Zeta 2.1 edit prediction model into
   Ollama, for Zed.
 
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
+
 ## Rules
 
 - MUST update `etc/README.md` when adding, removing, or retargeting a config
