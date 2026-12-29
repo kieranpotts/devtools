@@ -34,7 +34,8 @@ The Ollama and Pi model configs should be kept synchronized.
 
 ## Managing VRAM
 
-See my [Ollama cheats](https://github.com/kieranpotts/cheats/tree/latest/dev/src/ollama)
+See my
+[Ollama cheats](https://github.com/kieranpotts/cheats/tree/latest/dev/src/ollama)
 for guidance on VRAM tuning.
 
 This section records the settings on my workstation, and their rationale.
@@ -45,9 +46,10 @@ I have one discrete AMD GPU running under ROCm, plus an integrated GPU that
 Ollama already ignores. The following figures are reported by the server at
 load time.
 
-* Discrete GPU: `ROCm0`, `0000:03:00.0`, 32624 MiB total
-* Usable VRAM budget: ~31.3 GiB (Ollama's `available`, after its 457 MiB minimum)
-* System RAM: 30.5 GiB, typically ~19 GiB free
+- Discrete GPU: `ROCm0`, `0000:03:00.0`, 32624 MiB total
+- Usable VRAM budget: ~31.3 GiB (Ollama's `available`, after its 457 MiB
+  minimum)
+- System RAM: 30.5 GiB, typically ~19 GiB free
 
 The system RAM figure is the constraint that's easy to miss. Ollama sizes
 against free memory, not total. With ~19 GiB free there is no useful CPU-offload
@@ -74,11 +76,13 @@ this hardware. A load at `n_ctx_slot = 4096` reserves exactly 1024 MiB of
 context, so 32k costs 8 GiB at f16, or ~4 GiB (half) at `q8_0`.
 
 ~32 GB VRAM breaks down into ~31.3 GiB usable VRAM plus ~1.1 GiB of compute
-buffers. That leaves room for a model up to ~24 GB on disk. (Ollama's own guidance
-is to allow at least 64000 tokens for agentic, coding, and web-search work.)
+buffers. That leaves room for a model up to ~24 GB on disk. (Ollama's own
+guidance is to allow at least 64000 tokens for agentic, coding, and web-search
+work.)
 
 64k doesn't fit the 30B-class models here, so 32768 is the compromise. That's
-not a big enough window for long-context work, so that must be done on the cloud.
+not a big enough window for long-context work, so that must be done on the
+cloud.
 
 ~32 GB VRAM puts the card in Ollama's 24–48 GiB band, so 32768 is also what the
 server would pick unaided, anyway.
@@ -162,11 +166,13 @@ every model's context will be capped to Ollama's `num_ctx` setting.
 | [`qwen3.6`](https://ollama.com/library/qwen3.6) `:27b` `:35b`               | dense                            | text+img | 256K              | Agentic coding with thinking preservation.                                         |
 
 I also use [`codellama:7b-code-q4_K_M`](https://ollama.com/library/codellama)
-for autocomplete via the [Llama Coder](https://marketplace.visualstudio.com/items?itemName=ex3ndr.llama-coder)
+for autocomplete via the
+[Llama Coder](https://marketplace.visualstudio.com/items?itemName=ex3ndr.llama-coder)
 VS Code extension.
 
-For edit predictions in Zed I use [Zeta 2.1](https://huggingface.co/zed-industries/zeta-2.1),
-Zed's own 8B edit prediction model. It is not in Ollama's library, so
+For edit predictions in Zed I use
+[Zeta 2.1](https://huggingface.co/zed-industries/zeta-2.1), Zed's own 8B edit
+prediction model. It is not in Ollama's library, so
 [`run/install-zeta`](../../run/install-zeta) pulls a community GGUF build from
 Hugging Face and aliases it to `zeta2.1`, the name that
 [`etc/zed/settings.json`](../zed/settings.json) points at.

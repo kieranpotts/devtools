@@ -41,10 +41,10 @@ My workstation's GPU has ~32 GB VRAM, so Ollama's VRAM-based default `num_ctx`
 is **32768** (for the 24–48 GB tier). This is also my explicit config override
 — see my Ollama config in the adjacent directory.
 
-`contextWindow` is therefore set to 32768 for every locally-served model to match.
-This SHOULD NOT be raised without first raising Ollama's `num_ctx` AND confirming
-the larger context still fits in VRAM via `ollama ps` (want "100% GPU" — CPU
-offload means it doesn't fit).
+`contextWindow` is therefore set to 32768 for every locally-served model to
+match. This SHOULD NOT be raised without first raising Ollama's `num_ctx` AND
+confirming the larger context still fits in VRAM via `ollama ps` (want "100%
+GPU" — CPU offload means it doesn't fit).
 
 64k+ context will offload 27–35B models to CPU, tanking throughput.
 
@@ -56,7 +56,8 @@ The three `:cloud`-tagged models (`glm-5.3-flash:cloud`, `glm-5.3:cloud`,
 cloud infrastructure. Their `contextWindow` is set to their native context
 length, instead.
 
-Native context lengths per model, per the [Ollama library](https://ollama.com/library) (2026-07):
+Native context lengths per model, per the
+[Ollama library](https://ollama.com/library) (2026-07):
 
 | Model                                   | `contextWindow` | Native max  | Note                                                      |
 |-----------------------------------------|-----------------|-------------|-----------------------------------------------------------|

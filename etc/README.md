@@ -21,9 +21,10 @@ Contents:
   Symlinked to `~/.codex/config.toml`.
 
 - [`docker/desktop/settings-store.json`](./docker/desktop/settings-store.json) \
-  Settings for [Docker Desktop](https://www.docker.com/products/docker-desktop/).
-  _Moved_ (not symlinked) to `~/.docker/desktop/settings-store.json` on Linux,
-  or `%APPDATA%\Docker\settings-store.json` on Windows. ⚠️ Docker Desktop breaks
+  Settings for
+  [Docker Desktop](https://www.docker.com/products/docker-desktop/). _Moved_
+  (not symlinked) to `~/.docker/desktop/settings-store.json` on Linux, or
+  `%APPDATA%\Docker\settings-store.json` on Windows. ⚠️ Docker Desktop breaks
   when this file is symlinked, so in this case the install script overwrites the
   original. Synchronization must be done manually.
 
@@ -45,11 +46,11 @@ Contents:
 
 - [`ollama/override.conf`](./ollama/override.conf) \
   systemd drop-in for the `ollama` service, setting the VRAM-related server
-  options documented in [`ollama/README.md`](./ollama/README.md). _Copied_
-  (not symlinked) to `/etc/systemd/system/ollama.service.d/override.conf`.
-  ⚠️ Requires root, so the install script cannot place it. Install manually
-  and re-copy after any change — see [`ollama/README.md`](./ollama/README.md#the-drop-in).
-  Linux only.
+  options documented in [`ollama/README.md`](./ollama/README.md). _Copied_ (not
+  symlinked) to `/etc/systemd/system/ollama.service.d/override.conf`. ⚠️
+  Requires root, so the install script cannot place it. Install manually and
+  re-copy after any change — see
+  [`ollama/README.md`](./ollama/README.md#the-drop-in). Linux only.
 
 - [`pi/settings.json`](./pi/settings.json) \
   Configuration for [Pi](https://pi.dev/). Symlinked to
@@ -95,12 +96,14 @@ Contents:
   `~/.config/VSCodium/User/snippets/global.code-snippets`.
 
 - [`wsl/.wslconfig`](./wsl/.wslconfig) \
-  Configuration for [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/).
+  Configuration for
+  [Windows Subsystem for Linux](https://learn.microsoft.com/en-us/windows/wsl/).
   Symlinked to `C:\Users\[User]\.wslconfig`. Windows only.
 
 - [`wt/settings.json`](./wt/settings.json) \
   Configuration for [Windows Terminal](https://github.com/microsoft/terminal).
-  Symlinked to `C:\Users\[User]\AppData\Local\Packages\Microsoft.WindowsTerminal_[hash]\LocalState\settings.json`.
+  Symlinked to
+  `C:\Users\[User]\AppData\Local\Packages\Microsoft.WindowsTerminal_[hash]\LocalState\settings.json`.
   Windows only.
 
 - [`zed/settings.json`](./zed/settings.json) \

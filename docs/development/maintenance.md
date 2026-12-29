@@ -26,7 +26,8 @@ used in Intel and AMD processors.
   from the archive.
 
 - [**nvm (Node Version Manager) for Windows**](https://github.com/coreybutler/nvm-windows/releases/) \
-  Download the latest `nvm-noinstall.zip` archive and extract the `nvm.exe` file.
+  Download the latest `nvm-noinstall.zip` archive and extract the `nvm.exe`
+  file.
 
 - [**oh-my-posh**](https://github.com/JanDeDobbeleer/oh-my-posh/releases) \
   Download the `posh-windows-arm64.exe` file and rename it to `oh-my-posh.exe`.

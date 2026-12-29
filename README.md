@@ -3,15 +3,17 @@
 <!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
 
 **Configurations for some of my development tools.** Plus programming fonts for
-use in code editors, and Windows ports of useful Unix tools like `make` and `wget`
-for use in Linux emulators like [MySysGit / Git Bash](https://gitforwindows.org/).
+use in code editors, and Windows ports of useful Unix tools like `make` and
+`wget` for use in Linux emulators like
+[MySysGit / Git Bash](https://gitforwindows.org/).
 
 The purpose of this repository is to support the migration of devtools and their
 configurations between machines.
 
 ## ☑️ Requirements
 
-Configurations are included for the following programs, all of which are OPTIONAL:
+Configurations are included for the following programs, all of which are
+OPTIONAL:
 
 - [Claude Code](https://claude.com/product/claude-code)
 - [Docker Desktop](https://www.docker.com/products/docker-desktop/)
@@ -93,7 +95,8 @@ changing the filesystem paths as required.
 
 > [!NOTE]
 > Configurations for CLI tools like LazyGit, Neovim, and tmux MUST be installed
-> in the Windows host to use those tools from emulators like MySysGit / Git Bash.
+> in the Windows host to use those tools from emulators like MySysGit / Git
+> Bash.
 
 ```powershell
 #
@@ -210,8 +213,9 @@ to follow.
 1.  Login to VS Code using your GitHub account, and enable Settings Sync in your
     VS Code user settings.
 
-2.  Go to your [GitHub Codespaces options](https://github.com/settings/codespaces)
-    and enable the Settings Sync option there, too.
+2.  Go to your
+    [GitHub Codespaces options](https://github.com/settings/codespaces) and
+    enable the Settings Sync option there, too.
 
     ![](./docs/_/github-enable-settings-sync.png)
 
