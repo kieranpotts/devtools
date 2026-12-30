@@ -6,6 +6,7 @@
 
 model = "gpt-6.3-astra"
 model_reasoning_effort = "medium"
+service_tier = "default"
 
 # approval_policy = "on-request"    # untrusted | on-failure | on-request | never
 # sandbox_mode = "workspace-write"  # read-only | workspace-write | danger-full-access
