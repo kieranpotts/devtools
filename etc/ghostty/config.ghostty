@@ -1,4 +1,6 @@
 
+gtk-titlebar-style = native
 font-family = "Maple Mono NF"
 font-size = 10
 window-save-state = always
+window-show-tab-bar = auto
