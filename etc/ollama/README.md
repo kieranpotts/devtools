@@ -75,7 +75,7 @@ sudo systemctl restart ollama
 this hardware. A load at `n_ctx_slot = 4096` reserves exactly 1024 MiB of
 context, so 32k costs 8 GiB at f16, or ~4 GiB (half) at `q8_0`.
 
-~32 GB VRAM breaks down into ~31.3 GiB usable VRAM plus ~1.1 GiB of compute
+~32 GB VRAM leaves ~31.3 GiB usable, of which ~1.1 GiB goes to compute
 buffers. That leaves room for a model up to ~24 GB on disk. (Ollama's own
 guidance is to allow at least 64000 tokens for agentic, coding, and web-search
 work.)
@@ -92,7 +92,7 @@ The purpose is to avoid out-of-memory conditions. This can easily happen when
 VRAM is tight and multiple models are running in parallel, because KV cache is
 allocated as `num_ctx × num_parallel`. The `OLLAMA_CONTEXT_LENGTH` value
 calculated above does not account for parallel execution of models. If we
-did not pin `OLLAMA_RUN_PARALLEL` to 1, the server may auto-select 4, which
+did not pin `OLLAMA_NUM_PARALLEL` to 1, the server may auto-select 4, which
 would mean that a 32768 context length becomes a request of 131,072 tokens
 for KV.
 
@@ -145,7 +145,7 @@ picture, `journalctl -u ollama | grep memory_breakdown_print` prints the exact
 
 ## Configured models
 
-The following models all configured for integration with Pi. They are all
+The following models are all configured for integration with Pi. They are all
 reasoning/thinking models. Context is the model's native maximum. Locally,
 every model's context will be capped to Ollama's `num_ctx` setting.
 
