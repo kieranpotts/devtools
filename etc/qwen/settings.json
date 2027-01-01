@@ -11,11 +11,11 @@
         "baseUrl": "http://localhost:11434/v1",
         "generationConfig": {
           "timeout": 600000,
-          "contextWindowSize": 65536,
+          "contextWindowSize": 32768,
           "samplingParams": {
             "temperature": 0.7,
             "top_p": 0.8,
-            "max_tokens": 32768
+            "max_tokens": 8192
           }
         }
       }
