@@ -112,6 +112,17 @@ cp --no-clobber --dereference ~/.pi/agent/models.json ~/.pi/agent/models.json.ba
 ln --symbolic --force "${DIR_PATH}/etc/pi/settings.json" ~/.pi/agent/settings.json || errors=1
 ln --symbolic --force "${DIR_PATH}/etc/pi/models.json" ~/.pi/agent/models.json || errors=1
 
+mkdir -p ~/.pi/roles
+for role in "${DIR_PATH}/etc/pi/roles/"*.md; do
+  [ -f "$role" ] || continue
+  target="$HOME/.pi/roles/${role##*/}"
+  if [ -f "$target" ] && ! cp --no-clobber --dereference "$target" "$target.bak" 2> /dev/null; then
+    printf 'Failed to back up %s\n' "$target" >&2
+    errors=1
+    continue
+  fi
+  ln --symbolic --force "$role" "$target" || errors=1
+done
 
 #
 # Qwen

@@ -56,6 +56,9 @@ Contents:
   Configuration for [Pi](https://pi.dev/). Symlinked to
   `~/.pi/agent/settings.json`.
 
+- [`pi/roles/*.md`](./pi/roles/) \
+  Pi role definitions. Each file is symlinked into `~/.pi/roles/`.
+
 - [`qwen/settings.json`](./qwen/settings.json) \
   Configuration for the [Qwen](https://qwen.ai/) AI coding assistant.
   Symlinked to `~/.qwen/settings.json`.
