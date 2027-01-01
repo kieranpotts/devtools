@@ -7,6 +7,7 @@
   "defaultModel": "glm-5.3:cloud",
   "defaultProvider": "ollama",
   "defaultThinkingLevel": "low",
+  "defaultTools": ["+grep", "+find", "+ls"],
   "enableSkillCommands": true,
   "lastChangelogVersion": "1.12.0",
   "packages": [
