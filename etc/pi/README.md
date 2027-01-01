@@ -57,6 +57,28 @@ capabilities of  GPT-5.3-Codex.
 
 ### Ollama
 
+There is no need to run `/login` in Pi. Pi talks only to the local Ollama
+server, which does not require authentication. The `"apiKey": "ollama"` entry
+in `models.json` is a placeholder, not a secret.
+
+Cloud models (those tagged `:cloud`) and the web search tools require the local
+Ollama server to be signed in to an ollama.com account. Run this once, on the
+host.
+
+```sh
+ollama signin
+```
+
+Ollama then authenticates cloud requests on Pi's behalf. Local models work
+without signing in.
+
+An API key (`OLLAMA_API_KEY`) is needed only to call Ollama Cloud directly at
+`https://ollama.com`, bypassing the local server. It's RECOMMENDED do always
+go via the local Ollama server, for convenience. See Ollama's docs on
+[authentication](https://docs.ollama.com/api/authentication).
+
+#### models.json
+
 Pi's `models.json` configuration SHOULD be maintained manually and MUST be
 synchronized with Ollama's "integrations" config – see instructions in the
 adjacent directory.
