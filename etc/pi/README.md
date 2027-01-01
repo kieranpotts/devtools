@@ -178,4 +178,4 @@ load in every session. It's empty, because every extension is now built from the
 [Pi extensions][pi-repo] bundle and installed into `~/.pi/agent/extensions/`.
 No third party extensions are used, only custom ones.
 
-[pi-repo]: https://github.com/kieranpotts/pi
+[pi-repo]: https://github.com/kieranpotts/harness
