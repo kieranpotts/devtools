@@ -14,7 +14,7 @@
   ],
   "enableSkillCommands": true,
   "lastChangelogVersion": "1.12.0",
-  "packages": [], // No third-party extensions - only custom extensions.
+  "packages": [],
   "theme": "dark",
   "defaultProjectTrust": "ask",
   "retry": {
