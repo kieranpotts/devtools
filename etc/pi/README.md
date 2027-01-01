@@ -174,25 +174,30 @@ minimum context window you have available for your models.
 ## Packages
 
 The `packages` setting in `settings.json` lists the third-party Pi packages to
-load in every session.
+load in every session. It's empty: every extension is built from the
+[Pi extensions][pi-repo] bundle and installed into
+`~/.pi/agent/extensions/`, where Pi discovers them automatically.
 
-### @ollama/pi-web-search
+### web-search
 
-[`@ollama/pi-web-search`](https://www.npmjs.com/package/@ollama/pi-web-search)
-is Ollama's own extension for giving Pi access to the web. It adds two tools,
-which are available to models from any provider, not only Ollama's.
+The [`web-search`][web-search] extension replaces Ollama's own
+`@ollama/pi-web-search` package. It registers two tools, which are available
+to models from any provider, not only Ollama's:
 
 - `web_search` searches the web. It returns five results by default.
 
 - `web_fetch` extracts the text content of a web page, given its URL.
 
 Both tools call the local Ollama server's experimental web API, so Ollama MUST
-be running. If a tool call fails with an "Unauthorized" error, run
+be running. If a tool call fails with an "unauthorized" error, run
 `ollama signin`.
 
-The extension always connects to `http://localhost:11434`. Its documentation
-says to check the `OLLAMA_HOST` environment variable when troubleshooting, but
-version 0.0.5 ignores that variable.
+Set `KP_PI_WEB_SEARCH_HOST` to override the default server address,
+`http://localhost:11434`. Export it before starting Pi; `/reload` isn't
+enough, because it doesn't change the environment of the running process.
 
 `web_fetch` does not truncate page content, so a long page can use up much of
 a locally-served model's 32k context window.
+
+[pi-repo]: https://github.com/kieranpotts/pi
+[web-search]: https://github.com/kieranpotts/pi/blob/latest/dev/src/extensions/web-search/README.md

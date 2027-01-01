@@ -7,12 +7,14 @@
   "defaultModel": "glm-5.3:cloud",
   "defaultProvider": "ollama",
   "defaultThinkingLevel": "low",
-  "defaultTools": ["+grep", "+find", "+ls"],
+  "defaultTools": [
+    "+grep",
+    "+find",
+    "+ls"
+  ],
   "enableSkillCommands": true,
   "lastChangelogVersion": "1.12.0",
-  "packages": [
-    "npm:@ollama/pi-web-search"
-  ],
+  "packages": [], // No third-party extensions - only custom extensions.
   "theme": "dark",
   "defaultProjectTrust": "ask",
   "retry": {
