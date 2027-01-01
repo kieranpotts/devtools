@@ -148,3 +148,29 @@ These settings have been deliberately reduced from Pi's defaults, which are
 `reserveTokens: 16384` and `keepRecentTokens: 20000`. The sum of these two
 settings overflows a 32k window. You want to keep the sum well below the
 minimum context window you have available for your models.
+
+## Packages
+
+The `packages` setting in `settings.json` lists the third-party Pi packages to
+load in every session.
+
+### @ollama/pi-web-search
+
+[`@ollama/pi-web-search`](https://www.npmjs.com/package/@ollama/pi-web-search)
+is Ollama's own extension for giving Pi access to the web. It adds two tools,
+which are available to models from any provider, not only Ollama's.
+
+- `web_search` searches the web. It returns five results by default.
+
+- `web_fetch` extracts the text content of a web page, given its URL.
+
+Both tools call the local Ollama server's experimental web API, so Ollama MUST
+be running. If a tool call fails with an "Unauthorized" error, run
+`ollama signin`.
+
+The extension always connects to `http://localhost:11434`. Its documentation
+says to check the `OLLAMA_HOST` environment variable when troubleshooting, but
+version 0.0.5 ignores that variable.
+
+`web_fetch` does not truncate page content, so a long page can use up much of
+a locally-served model's 32k context window.
