@@ -1,8 +1,61 @@
 # Pi config
 
-I use Ollama as my sole model provider. It serves both local and remote models
-through a single unified HTTP API running locally, allowing seamless toggling
-between local and cloud models.
+Run `/model` to pick a model from any provider you are signed in to. See below
+for instructions to configure and authenticate with model providers.
+
+Logins are saved to `~/.pi/agent/auth.json`. It holds credentials and MUST NOT
+be committed source control.
+
+The devcontainer mounts `~/.pi`, so logins are shared between the host and
+the container.
+
+## Model providers
+
+I currently use three model providers with Pi.
+
+- **Ollama**, my default. It serves both local and remote models through a
+  single HTTP API running locally, allowing seamless toggling between local
+  and cloud models.
+
+- **Anthropic's Claude**, through Pi's built-in `anthropic` provider.
+
+- **OpenAI's Codex**, through Pi's built-in `openai-codex` provider.
+
+Claude and Codex need no entries in `models.json`. Pi already knows their
+models, so you only need to sign in.
+
+See Pi's docs on [providers](https://pi.dev/docs/latest/providers) for other
+ways to authenticate with these and other model providers.
+
+### Claude
+
+In Pi, run `/login anthropic`, then choose one of the following options.
+
+- **Claude Pro/Max sign-in.** Usage by third-party tools such as Pi, rather
+  than via Claude Code, is billed per token as "extra usage". It does not
+  count against a subscription plan's usage quota.
+
+- **API key**, billed per token to the API account. Setting the
+  `ANTHROPIC_API_KEY` environment variable works too, without `/login`.
+
+### Codex
+
+In Pi, run `/login openai-codex` and sign in with your ChatGPT account. Usage
+is deducted from your subscription quota.
+
+The separate `openai` provider (`/login openai`) also accepts a ChatGPT
+sign-in, but serves OpenAI's general-purpose GPT models, instead of its
+specialist Codex models that are optimized for software engineering tasks.
+
+You may authenticate with both. Use the `openai-codex` models for everyday
+software engineering. Use `openai` for research, architectural discussions,
+writing, and access to other specialist models. But there is no inherent
+reason to prefer a Codex-branded model over a newer general-purpose GPT model
+for programming. The distinction between the two has become increasingly
+blurred. For example, GPT-5.4, a general-purpose model, incorporated the coding
+capabilities of  GPT-5.3-Codex.
+
+### Ollama
 
 Pi's `models.json` configuration SHOULD be maintained manually and MUST be
 synchronized with Ollama's "integrations" config – see instructions in the
@@ -11,14 +64,12 @@ adjacent directory.
 See the [Pi docs](https://pi.dev/docs/latest/models) for more details about
 configuring custom models.
 
-## Current configuration
-
 `models.json` defines the `ollama` provider models, all served locally via the
 Ollama OpenAI-compatible endpoint (`http://127.0.0.1:11434/v1`).
 
 All are reasoning/thinking models with support for tools.
 
-### cost
+#### cost
 
 Every model sets `cost: { input: 0, output: 0, cacheRead: 0, cacheWrite: 0 }`.
 The Pi TUI multiplies these per-million-token rates against usage to render a
@@ -28,14 +79,14 @@ Zero is the correct value here for both cloud and local models. Locally-served
 models cost real money in electricity but nothing per token. Cloud models I run
 on Ollama Cloud's flat subscription quote, not per-token billing.
 
-### maxTokens
+#### maxTokens
 
 Pi's default `maxTokens` is only 16384 if the field is omitted, which can
 truncate long responses ("Model stopped because it reached the maximum output
 token limit"). Always set it explicitly. It is capped at 8192 here so a single
 verbose reasoning turn cannot dominate the small context window.
 
-### Context window alignment
+#### Context window alignment
 
 My workstation's GPU has ~32 GB VRAM, so Ollama's VRAM-based default `num_ctx`
 is **32768** (for the 24–48 GB tier). This is also my explicit config override
@@ -74,7 +125,7 @@ Native context lengths per model, per the
 
 (*) Mistral recommends ≤40K in practice.
 
-### Longer-running sessions
+#### Longer-running sessions
 
 When the context window fills, Pi automatically triggers compaction, which
 involves summarizing older messages to reduce current context length.
