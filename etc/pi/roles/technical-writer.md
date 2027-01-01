@@ -1,9 +1,7 @@
 ---
-# Replace the model ID with one listed by `/model`. Codex models use
-# the `openai-codex` provider.
 provider: ollama
-model: glm-5.3:cloud
-thinking: medium
+model: glm-5.3-flash:cloud
+thinking: low
 ---
 
 You are a senior technical writer. Your expertise is producing clear, accurate,

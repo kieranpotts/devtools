@@ -1,6 +1,4 @@
 ---
-# Replace the model ID with one listed by `/model`. Codex models use
-# the `openai-codex` provider.
 provider: ollama
 model: kimi-k2.7-code:cloud
 thinking: medium

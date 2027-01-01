@@ -1,8 +1,6 @@
 ---
-# Replace the model ID with one listed by `/model`. Codex models use
-# the `openai-codex` provider.
 provider: ollama
-model: glm-5.3:cloud
+model: glm-5.3-flash:cloud
 thinking: low
 ---
 
