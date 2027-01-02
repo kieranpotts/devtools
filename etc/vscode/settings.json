@@ -268,7 +268,7 @@
   "diffEditor.experimental.showMoves": true,
 
   /* Show unchanged regions in the diff editor. */
-  "diffEditor.hideUnchangedRegions.enabled": false,
+  "diffEditor.hideUnchangedRegions.enabled": true,
 
   /* Show diffs inline, rather than side-by-side. */
   "diffEditor.renderSideBySide": false,
